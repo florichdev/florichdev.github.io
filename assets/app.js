@@ -2,6 +2,7 @@ var icons = {
   bot: "fa-solid fa-robot",
   web: "fa-solid fa-laptop-code",
   api: "fa-solid fa-diagram-project",
+  mobile: "fa-solid fa-mobile-screen",
   contact_tg: "fa-brands fa-telegram",
   contact_gh: "fa-brands fa-github",
   contact_mail: "fa-solid fa-envelope",
@@ -186,6 +187,37 @@ var portfolioItems = [
       solution: "Decoupled Clean Architecture: Aiogram 3 bot + FastAPI admin hub + async PostgreSQL (SQLAlchemy 2.0), native Telegram Stars payments, Pytest coverage, and Docker deployment.",
       result: "Fault-tolerant deal lifecycle engine with automated monetization and clean modular codebase.",
       price: "Architecture case"
+    }
+  },
+  {
+    id: "habittrack", icon: "mobile",
+    categories: ["software", "web"],
+    stack: "Kotlin · Jetpack Compose · Material 3 · Room · DataStore · PWA (HTML/CSS/JS)",
+    tags: ["Android", "iOS PWA", "Offline-First", "Liquid Glass"],
+    demoUrl: "https://florichdev.github.io/habittrack/",
+    githubUrl: "https://github.com/florichdev/habittrack",
+    shots: [
+      "./assets/images/portfolio/habittrack/01-desktop-today.webp",
+      "./assets/images/portfolio/habittrack/02-desktop-year.webp",
+      "./assets/images/portfolio/habittrack/03-desktop-stats.webp",
+      "./assets/images/portfolio/habittrack/04-desktop-settings.webp",
+      "./assets/images/portfolio/habittrack/05-mobile-today.webp"
+    ],
+    ru: {
+      name: "HabitTrack",
+      desc: "Приватный офлайн-трекер привычек (~2,3 МБ) для Android (Kotlin / Jetpack Compose) и iOS / ПК (PWA) с интерфейсом Liquid Glass, мини-целями, заморозкой серий и 3 виджетами.",
+      task: "Создать быстрый open-source трекер привычек без рекламы, подписок и облака, который работает полностью офлайн на Android, iPhone и ПК с единым форматом резервных копий.",
+      solution: "Нативное Android-приложение (Kotlin, Jetpack Compose, Material 3, Room, 3 AppWidgets, AlarmManager, 8 сменных иконок, автообновление через GitHub Releases) + автономная zero-dependency PWA на чистом JS с Service Worker и 100% совместимым JSON/CSV бэкапом.",
+      result: "Релиз v1.3.2 (~2,3 МБ APK) + живая веб-версия для iOS/ПК, математика EMA-силы привычки и серий покрыта модульными тестами JUnit.",
+      price: "Open-source пет-проект"
+    },
+    en: {
+      name: "HabitTrack",
+      desc: "Privacy-first offline habit tracker (~2.3 MB) for Android (Kotlin / Jetpack Compose) and iOS / Desktop (PWA) featuring Liquid Glass UI, mini-goals, vacation freeze, and 3 widgets.",
+      task: "Build a lightweight, ad-free, open-source habit tracker with zero cloud lock-in that runs 100% offline across Android, iOS, and Desktop with full backup portability.",
+      solution: "Native Android app (Kotlin, Jetpack Compose, Material 3, Room, 3 Home Widgets, AlarmManager, 8 launcher icons, GitHub Releases updater) paired with a zero-dependency vanilla JS PWA & Service Worker sharing identical JSON/CSV backup schemas.",
+      result: "v1.3.2 release (~2.3 MB APK) + live iOS/Desktop PWA, with EMA habit strength, streaks, and schedules verified by JUnit tests.",
+      price: "Open-source pet project"
     }
   },
   {
@@ -629,6 +661,7 @@ var texts = {
       close: "Закрыть",
       contact: "Написать",
       openBot: "Запустить бота",
+      openWebApp: "Открыть Web / PWA",
       discussCase: "Заказать похожий",
       discussService: "Обсудить",
       serviceOrderPrefix: "Здравствуйте! Интересует услуга: ",
@@ -767,6 +800,7 @@ var texts = {
       close: "Close",
       contact: "Contact",
       openBot: "Launch Bot",
+      openWebApp: "Open Web App",
       discussCase: "Order Similar",
       discussService: "Discuss",
       serviceOrderPrefix: "Hi! I'm interested in: ",
@@ -1791,7 +1825,7 @@ function Modal(props) {
           ]) : null,
           item.demoUrl ? h("a", { className: "btn" + (item.githubUrl ? "" : " primary"), href: item.demoUrl, target: "_blank", rel: "noreferrer noopener" }, [
             renderIcon("fa-solid fa-arrow-up-right-from-square", { marginRight: "8px" }),
-            item.id === "happs" ? ui.openBot : ui.discussCase
+            item.id === "happs" ? ui.openBot : (item.id === "habittrack" ? ui.openWebApp : ui.discussCase)
           ]) : null,
           h("a", { className: "btn", href: TG_PERSONAL, target: "_blank", rel: "noreferrer noopener" }, ui.contact),
           h("button", { className: "btn", onClick: props.onClose }, ui.close)
