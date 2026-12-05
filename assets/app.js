@@ -50,7 +50,8 @@ var techIcons = {
   "Aiohttp": "fa-solid fa-network-wired",
   "Httpx": "fa-solid fa-globe",
   "Pytest": "fa-solid fa-check",
-  "Docker": "fa-brands fa-docker",
+  "Alembic": "fa-solid fa-database",
+  "GitHub Actions": "fa-brands fa-github",
   "Systemd": "fa-solid fa-server",
   "Linux / VPS": "fa-brands fa-linux",
   "Git": "fa-brands fa-git-alt"
@@ -99,7 +100,7 @@ var TECH_GROUPS = [
   {
     categoryRu: "Базы данных & ORM",
     categoryEn: "Databases & ORM",
-    items: ["PostgreSQL", "SQLite", "SQLAlchemy"]
+    items: ["PostgreSQL", "SQLite", "SQLAlchemy", "Alembic"]
   },
   {
     categoryRu: "Парсинг & Тестирование",
@@ -107,9 +108,9 @@ var TECH_GROUPS = [
     items: ["BeautifulSoup4", "Playwright", "Httpx", "Aiohttp", "Pytest"]
   },
   {
-    categoryRu: "DevOps & Инфраструктура",
-    categoryEn: "DevOps & Infrastructure",
-    items: ["Linux / VPS", "Systemd", "Docker", "Git"]
+    categoryRu: "Инфраструктура & CI",
+    categoryEn: "Infrastructure & CI",
+    items: ["Linux / VPS", "Systemd", "GitHub Actions", "Git"]
   }
 ];
 
@@ -158,8 +159,8 @@ var serviceItems = [
   },
   {
     id: "integrations", icon: "api",
-    ru: { title: "Интеграции & Платежи", desc: "Связка внешних REST API, платёжных провайдеров (CryptoBot, ЮKassa, Telegram Stars), Google Sheets и защита вебхуков от дублей.", price: "от 8 000 ₽" },
-    en: { title: "Integrations & Payments", desc: "Connecting external REST APIs, payment gateways (CryptoBot, Telegram Stars), Google Sheets, and idempotent webhook pipelines.", price: "from $120" }
+    ru: { title: "Интеграции, CRM & AI", desc: "Связка внешних REST API, CRM (amoCRM), LLM-автоматизаций, платёжных шлюзов (CryptoBot, ЮKassa, Telegram Stars), Google Sheets и вебхуков.", price: "от 8 000 ₽" },
+    en: { title: "Integrations, CRM & AI", desc: "Connecting external REST APIs, CRM pipelines (amoCRM), LLM automations, payment gateways (CryptoBot, Telegram Stars), Google Sheets, and webhooks.", price: "from $120" }
   }
 ];
 
@@ -167,7 +168,7 @@ var portfolioItems = [
   {
     id: "standoff2-market", icon: "bot",
     categories: ["bots", "web"],
-    stack: "Python · FastAPI · Aiogram 3 · PostgreSQL · SQLAlchemy 2.0 · Docker · Pytest",
+    stack: "Python · FastAPI · Aiogram 3 · PostgreSQL · SQLAlchemy 2.0 · Alembic · Pytest",
     tags: ["P2P Market", "FastAPI Hub", "Telegram Stars", "Clean Architecture"],
     demoUrl: "https://t.me/vflorich?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20Standsticker",
     githubUrl: "https://github.com/florichdev/standoff2-sticker-market",
@@ -176,7 +177,7 @@ var portfolioItems = [
       name: "Standsticker",
       desc: "Высоконагруженная P2P-платформа обмена игровыми предметами с приватным чатом сделок, монетизацией через Telegram Stars и веб-панелью управления на FastAPI.",
       task: "Спроектировать безопасную P2P-площадку внутри Telegram с модерацией сделок, анонимным чатом и биллингом без сторонних платёжных посредников.",
-      solution: "Разделена архитектура: бот на Aiogram 3 + веб-хаб на FastAPI + PostgreSQL (SQLAlchemy 2.0 async), нативная оплата через Telegram Stars, покрытие критических сценариев Pytest и деплой в Docker.",
+      solution: "Разделена архитектура: бот на Aiogram 3 + веб-хаб на FastAPI + PostgreSQL (SQLAlchemy 2.0 async, Alembic), нативная оплата через Telegram Stars, 65 автотестов на Pytest и GitHub Actions CI.",
       result: "Отказоустойчивое ядро сделок с прозрачным жизненным циклом ордеров и полностью автоматизированной монетизацией.",
       price: "Архитектурный кейс"
     },
@@ -184,7 +185,7 @@ var portfolioItems = [
       name: "Standsticker",
       desc: "High-performance P2P game asset trading platform featuring anonymous deal chats, Telegram Stars monetization, and a FastAPI web dashboard.",
       task: "Design a secure in-Telegram P2P marketplace with moderated deals, anonymous chats, and built-in billing.",
-      solution: "Decoupled Clean Architecture: Aiogram 3 bot + FastAPI admin hub + async PostgreSQL (SQLAlchemy 2.0), native Telegram Stars payments, Pytest coverage, and Docker deployment.",
+      solution: "Decoupled Clean Architecture: Aiogram 3 bot + FastAPI admin hub + async PostgreSQL (SQLAlchemy 2.0, Alembic), native Telegram Stars payments, 65 Pytest tests, and GitHub Actions CI.",
       result: "Fault-tolerant deal lifecycle engine with automated monetization and clean modular codebase.",
       price: "Architecture case"
     }
@@ -683,7 +684,7 @@ var texts = {
       hello: "Привет, я",
       name: "Вадим",
       status: "Открыт к проектам",
-      pitch: "Telegram-боты, Mini Apps, отказоустойчивые REST API и автоматизация под ключ для бизнеса",
+      pitch: "Telegram-боты, REST API, CRM и AI-автоматизация бизнес-процессов под ключ на Python",
       ctaContact: "Написать",
       ctaPortfolio: "Портфолио",
       stats: [
@@ -695,7 +696,7 @@ var texts = {
     about: {
       title: "Обо мне",
       note: "Коммерческий опыт",
-      text: "Разрабатываю веб-сервисы, Telegram и MAX-боты, скрипты автоматизации и десктопное ПО на Python. Более 20 реализованных коммерческих и собственных проектов (рейтинг 5.0 на Kwork, 100% сдача в срок). Проектирую понятную архитектуру, подключаю платёжные шлюзы и внешние API, работаю с PostgreSQL/SQLite и настраиваю стабильный запуск 24/7 на Linux VPS (systemd / Docker).",
+      text: "Разрабатываю веб-сервисы, Telegram и MAX-боты, CRM/API-интеграции и AI-автоматизации на Python. Более 20 реализованных коммерческих и собственных проектов (16 заказов на Kwork с рейтингом 5.0, 100% сдача в срок). Проектирую понятную архитектуру, подключаю платёжные шлюзы и внешние API, работаю с PostgreSQL/SQLite и настраиваю стабильный запуск 24/7 на Linux VPS (systemd).",
       facts: ["UTC+3 (МСК)", "Ответ ~15 мин", "Под ключ & NDA", "Linux VPS 24/7"],
       resumeLabel: "Резюме на HH"
     },
@@ -712,7 +713,7 @@ var texts = {
         { num: "01", title: "Бриф и оценка", desc: "Разбираем задачу, уточняем детали и фиксируем понятные сроки и бюджет за 15 минут." },
         { num: "02", title: "Прототип / ТЗ", desc: "Проектирую схему архитектуры, а для сложных ботов могу показать прототип до старта." },
         { num: "03", title: "Разработка и тесты", desc: "Пишу чистый асинхронный код, подключаю БД/оплаты и показываю промежуточные демо." },
-        { num: "04", title: "Деплой и поддержка", desc: "Разворачиваю проект на вашем Linux VPS (systemd / Docker), передаю исходники, инструкцию и 14 дней гарантии." }
+        { num: "04", title: "Деплой и поддержка", desc: "Разворачиваю проект на вашем Linux VPS (systemd), передаю исходники, инструкцию и 14 дней гарантии." }
       ]
     },
     faq: {
@@ -720,7 +721,7 @@ var texts = {
       hint: "Ответы до старта работы",
       items: [
         { q: "Как проходит оплата и есть ли безопасная сделка?", a: "Работаю через безопасную сделку на Kwork (гарантия платформы) либо поэтапно 50/50 напрямую с чеком самозанятого. Для сложных проектов возможен показ рабочего прототипа до старта." },
-        { q: "Помогаете ли с покупкой сервера и запуском?", a: "Да, помогаю подобрать Linux VPS, настраиваю окружение с нуля (systemd / Docker) с автоперезапуском 24/7 и передаю краткую инструкцию по управлению." },
+        { q: "Помогаете ли с покупкой сервера и запуском?", a: "Да, помогаю подобрать Linux VPS, настраиваю окружение с нуля (systemd) с автоперезапуском 24/7 и передаю краткую инструкцию по управлению." },
         { q: "Даёте ли гарантию после сдачи проекта?", a: "Да, 14 дней бесплатной технической поддержки и оперативного исправления любых багов после передачи. Далее возможна доработка и сопровождение." },
         { q: "Работаете ли под NDA?", a: "Да, без проблем подписываю NDA — не публикую код, скриншоты и любые упоминания о вашем проекте в открытом портфолио." },
         { q: "Что нужно от меня, чтобы начать?", a: "Достаточно описать идею своими словами в Telegram или собрать короткий бриф через кнопку на сайте — я сам задам нужные вопросы и помогу оформить ТЗ." }
@@ -822,7 +823,7 @@ var texts = {
       hello: "Hi, I'm",
       name: "Vadim",
       status: "Available for work",
-      pitch: "High-performance Telegram bots, Mini Apps, scalable REST APIs & automation pipelines for business",
+      pitch: "Telegram bots, REST APIs, CRM integrations & AI-powered business automation in Python",
       ctaContact: "Contact",
       ctaPortfolio: "Portfolio",
       stats: [
@@ -834,7 +835,7 @@ var texts = {
     about: {
       title: "About me",
       note: "Commercial experience",
-      text: "I build web services, Telegram & MAX bots, automation scripts, and desktop software in Python. 20+ commercial and in-house projects delivered (5.0 Kwork rating, 100% on-time delivery). I design clean architecture, integrate payment gateways and external APIs, work with PostgreSQL/SQLite, and deploy reliable 24/7 services on Linux VPS (systemd / Docker).",
+      text: "I build web services, Telegram & MAX bots, CRM/API integrations, and AI automations in Python. 20+ commercial and in-house projects delivered (16 Kwork orders, 5.0 rating, 100% on-time delivery). I design clean architecture, integrate payment gateways and external APIs, work with PostgreSQL/SQLite, and deploy reliable 24/7 services on Linux VPS (systemd).",
       facts: ["UTC+3", "Reply ~15 min", "Turnkey & NDA", "Linux VPS 24/7"],
       resumeLabel: "CV on HH"
     },
@@ -851,7 +852,7 @@ var texts = {
         { num: "01", title: "Brief & Estimate", desc: "We clarify requirements and lock in a realistic timeline and budget within 15 minutes." },
         { num: "02", title: "Prototype / Spec", desc: "I design the system architecture and can demo a working prototype before full kickoff." },
         { num: "03", title: "Build & Testing", desc: "Clean async Python code, database/payment integrations, and regular milestone demos." },
-        { num: "04", title: "Deploy & Support", desc: "Deployment on your Linux VPS (systemd / Docker), full source handover, docs, and 14-day warranty." }
+        { num: "04", title: "Deploy & Support", desc: "Deployment on your Linux VPS (systemd), full source handover, docs, and 14-day warranty." }
       ]
     },
     faq: {
@@ -859,7 +860,7 @@ var texts = {
       hint: "Common questions before kickoff",
       items: [
         { q: "How does payment work? Is escrow available?", a: "We can work via Kwork escrow protection or split 50/50 milestones directly with official self-employed receipts. For complex bots, I can build an initial demo prototype before order confirmation." },
-        { q: "Do you help with VPS setup and deployment?", a: "Yes — I help pick a Linux VPS, set up the environment from scratch (systemd / Docker) with 24/7 auto-restart, and provide a concise handover guide." },
+        { q: "Do you help with VPS setup and deployment?", a: "Yes — I help pick a Linux VPS, set up the environment from scratch (systemd) with 24/7 auto-restart, and provide a concise handover guide." },
         { q: "Do you provide a warranty after delivery?", a: "Yes, 14 days of free bug-fix support after project handover, with optional ongoing maintenance afterwards." },
         { q: "Do you work under NDA?", a: "Absolutely. I sign NDAs and never disclose your code, screenshots, or project details in public portfolios." },
         { q: "What do you need from me to get started?", a: "Just describe your idea in plain words on Telegram or click Quick Brief on this page — I will ask the right technical questions and help finalize the spec." }
@@ -1047,7 +1048,7 @@ function ProjectArchDiagram(props) {
       bl: ["Telegram Stars", isRu ? "Биллинг · Эскроу" : "Billing · Escrow"],
       center: ["FastAPI Hub", "Domain · UseCases", "Admin API · Auth"],
       tr: ["PostgreSQL", "SQLAlchemy 2.0"],
-      br: ["Docker · Pytest", "Async Tests · VPS"]
+      br: ["Pytest · CI", "65 Tests · VPS"]
     },
     "kwork-monitor": {
       aria: isRu ? "Архитектура мониторинга заказов" : "Order Monitor Architecture",
