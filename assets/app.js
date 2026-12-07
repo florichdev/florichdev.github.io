@@ -191,6 +191,33 @@ var portfolioItems = [
     }
   },
   {
+    id: "wb-fbs-stocks-sync", icon: "api",
+    categories: ["web", "scripts"],
+    stack: "Python · FastAPI · Httpx · Pydantic v2 · SQLite · Pytest · GitHub Actions",
+    tags: ["Wildberries API v3", "FastAPI Dashboard", "Circuit Breaker", "24 Pytest"],
+    demoUrl: "https://t.me/vflorich?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20WB%20FBS%20Stocks%20Sync",
+    githubUrl: "https://github.com/florichdev/wb-fbs-stocks-sync",
+    shots: [
+      "./assets/images/portfolio/wb-fbs-stocks-sync/01-dashboard.png"
+    ],
+    ru: {
+      name: "WB FBS Stocks Sync",
+      desc: "Отказоустойчивый сервис синхронизации остатков и маркировки «Честный ЗНАК» для Wildberries API v3 с веб-дашбордом на FastAPI, режимом --dry-run и предохранителем от массового обнуления.",
+      task: "Автоматизировать обмен остатками из «грязных» CSV-выгрузок с Wildberries по нескольким складам с вычетом активных FBS-заказов, привязкой кодов SGTIN и защитой от сбоев API.",
+      solution: "Python + FastAPI + httpx + Pydantic v2 + SQLite: устойчивая пагинация Content API v2, агрегация multi-SKU по chrtId, дельта-батчинг до 1000 позиций с rate-limiter, exponential backoff при 429/503, бисекция батчей при 409, SecretStr-маскирование логов, 24 автотеста Pytest и GitHub Actions CI.",
+      result: "Надёжный сервис с веб-мониторингом складов, аномалий и истории проходов, исключающий оверселл и случайное обнуление каталога.",
+      price: "API & Automation кейс"
+    },
+    en: {
+      name: "WB FBS Stocks Sync",
+      desc: "Fault-tolerant Wildberries API v3 FBS stock synchronization and Chestny ZNAK (SGTIN) marking service with a FastAPI monitoring dashboard, --dry-run mode, and zero-stock Circuit Breaker.",
+      task: "Automate multi-warehouse inventory sync from messy CSV exports to Wildberries while subtracting active FBS orders, binding SGTIN marking codes, and handling API faults gracefully.",
+      solution: "Python + FastAPI + httpx + Pydantic v2 + SQLite: reliable Content API v2 pagination, multi-SKU aggregation by chrtId, delta batching (up to 1000 items) with rate-limiting, 429/503 exponential backoff, 409 batch bisection, SecretStr log redaction, 24 Pytest tests, and GitHub Actions CI.",
+      result: "Production-grade sync service with real-time dashboard tracking warehouses, anomalies, and run history while preventing overselling and accidental catalog zeroing.",
+      price: "API & Automation case"
+    }
+  },
+  {
     id: "habittrack", icon: "mobile",
     categories: ["software", "web"],
     stack: "Kotlin · Jetpack Compose · Material 3 · Room · DataStore · PWA (HTML/CSS/JS)",

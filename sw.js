@@ -1,4 +1,4 @@
-var CACHE = "florichdev-v9";
+var CACHE = "florichdev-v10";
 var ASSETS = [
   "./",
   "./index.html",
