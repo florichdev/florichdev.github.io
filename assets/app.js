@@ -60,7 +60,6 @@ var techIcons = {
 var TG_PERSONAL = "https://t.me/vflorich";
 var TG_CHANNEL = "https://t.me/florichdev";
 var KWORK_URL = "https://kwork.ru/user/florichdev";
-var HH_RESUME_URL = "https://hh.ru/resume/0301fc2dff0ddb6ba00039ed1f76626272454c";
 var EMAIL_ADDR = "florichdev@gmail.com";
 var TG_HANDLE = "@vflorich";
 var LANG_KEY = "florichdev-lang";
@@ -440,31 +439,6 @@ var portfolioItems = [
     }
   },
   {
-    id: "vacancy-parser", icon: "api",
-    categories: ["scripts"],
-    stack: "Python · Httpx · BeautifulSoup4 · JSON · CLI · Markdown",
-    tags: ["HH.ru", "Habr Career", "GeekJob.ru", "Config-driven"],
-    demoUrl: "https://t.me/vflorich?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%BF%D0%B0%D1%80%D1%81%D0%B5%D1%80%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B9",
-    githubUrl: "https://github.com/florichdev/vacancy_parser",
-    shots: [],
-    ru: {
-      name: "Universal Vacancy Parser",
-      desc: "Лёгкий config-driven CLI-агрегатор вакансий с HH.ru, Хабр Карьеры и GeekJob.ru в Markdown-отчёты без браузера и с умным скорингом.",
-      task: "Сделать универсальный и быстрый инструмент для ежедневного мониторинга вакансий под любой стек, грейд и регион без ручного перебора площадок.",
-      solution: "Единый config.json (поисковые фразы, регион, формат работы, стоп-слова, regex-флаги и баллы релевантности), парсинг через httpx + BeautifulSoup4 + JSON API и единый CLI-раннер run.py.",
-      result: "Open-source утилита на GitHub, собирающая отфильтрованные сводные таблицы и полные описания вакансий за ~30–50 секунд.",
-      price: "Open Source"
-    },
-    en: {
-      name: "Universal Vacancy Parser",
-      desc: "Lightweight config-driven CLI job aggregator for HH.ru, Habr Career, and GeekJob.ru producing Markdown reports with keyword scoring and no headless browser.",
-      task: "Build a fast, customizable tool for daily job monitoring across any stack, grade, and location without manual feed browsing.",
-      solution: "Single config.json (queries, region, remote filter, stop-words, regex red-flags, and scoring weights), httpx + BeautifulSoup4 + JSON API scrapers, and unified run.py CLI.",
-      result: "Open-source GitHub utility generating ranked summary tables and full job descriptions in ~30–50 seconds.",
-      price: "Open Source"
-    }
-  },
-  {
     id: "ocr-screen-translator", icon: "web",
     categories: ["software"],
     stack: "Python · Flet GUI · EasyOCR · Google Translate API · Pillow",
@@ -749,8 +723,7 @@ var texts = {
       title: "Обо мне",
       note: "Коммерческий опыт",
       text: "Разрабатываю веб-сервисы, Telegram и MAX-боты, CRM/API-интеграции и AI-автоматизации на Python. Более 20 реализованных коммерческих и собственных проектов (16 заказов на Kwork с рейтингом 5.0, 100% сдача в срок). Проектирую понятную архитектуру, подключаю платёжные шлюзы и внешние API, работаю с PostgreSQL/SQLite и настраиваю стабильный запуск 24/7 на Linux VPS (systemd).",
-      facts: ["UTC+3 (МСК)", "Ответ ~15 мин", "Под ключ & NDA", "Linux VPS 24/7"],
-      resumeLabel: "Резюме на HH"
+      facts: ["UTC+3 (МСК)", "Ответ ~15 мин", "Под ключ & NDA", "Linux VPS 24/7"]
     },
     services: {
       title: "Услуги",
@@ -888,8 +861,7 @@ var texts = {
       title: "About me",
       note: "Commercial experience",
       text: "I build web services, Telegram & MAX bots, CRM/API integrations, and AI automations in Python. 20+ commercial and in-house projects delivered (16 Kwork orders, 5.0 rating, 100% on-time delivery). I design clean architecture, integrate payment gateways and external APIs, work with PostgreSQL/SQLite, and deploy reliable 24/7 services on Linux VPS (systemd).",
-      facts: ["UTC+3", "Reply ~15 min", "Turnkey & NDA", "Linux VPS 24/7"],
-      resumeLabel: "CV on HH"
+      facts: ["UTC+3", "Reply ~15 min", "Turnkey & NDA", "Linux VPS 24/7"]
     },
     services: {
       title: "Services",
@@ -1295,16 +1267,7 @@ function Hero(props) {
             props.data.about.facts.map(function (fact) {
               return h("span", { className: "about-fact", key: fact }, fact);
             })
-          ),
-          h("a", {
-            className: "about-resume-link",
-            href: HH_RESUME_URL,
-            target: "_blank",
-            rel: "noreferrer noopener"
-          }, [
-            renderIcon(icons.resume, { marginRight: "6px" }),
-            props.data.about.resumeLabel
-          ])
+          )
         ])
       ])
     ]),
