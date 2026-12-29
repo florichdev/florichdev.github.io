@@ -1,4 +1,4 @@
-var CACHE = "florichdev-v16-e6b56e8b7cd6";
+var CACHE = "florichdev-v16-c96c85b179a3";
 var ASSETS = [
   "./index.html",
   "./assets/style.css",
